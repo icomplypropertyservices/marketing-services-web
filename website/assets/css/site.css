@@ -287,3 +287,6 @@ legend { font-weight: 700; color: var(--navy); padding: 0 .3rem; }
 .town-index { columns: 3; padding-left: 1.1rem; font-size: .95rem; }
 @media (max-width: 640px) { .town-index, .near-list { columns: 1; } }
 .data-note { font-size: .85rem; color: var(--muted); }
+
+/* long email addresses never push the footer wider than a phone */
+@media (max-width:700px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-col li{overflow-wrap:anywhere}.footer-col:last-child{grid-column:1/-1}}

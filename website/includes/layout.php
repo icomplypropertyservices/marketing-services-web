@@ -181,7 +181,6 @@ function ms_footer_build(): string
         . '<li><a href="/about/">About us</a></li>'
         . '<li><a href="/how-we-work/">How we work &amp; pricing</a></li>'
         . '<li><a href="/industries/">Industries</a></li>' . $ind
-        . '<li><a href="' . ms_h($c['ai_site_url']) . '/">iComply AI Services</a></li>'
         . '<li><a href="/faq/">FAQs</a></li>'
         . '<li><a href="/privacy/">Privacy</a></li>'
         . '</ul></div>'
@@ -194,6 +193,7 @@ function ms_footer_build(): string
         . '<li class="muted">' . ms_h($c['hours']) . '</li>'
         . '</ul></div>'
         . '</div>'
+        . '<div class="footer-bottom"><span>The iComply group: <a href="https://icomplypropertyservices.co.uk/">iComply Property Services</a> · <a href="https://icomply-fire.netlify.app/">Fire &amp; Security</a> · <a href="https://icomplygas.netlify.app/">Gas &amp; Heating</a> · <a href="https://icomplyasbestos.co.uk/">Asbestos</a> · <a href="https://aovsmokecontrol.co.uk/">AOV Smoke Control</a> · <a href="https://barrierandgate.co.uk/">Barrier &amp; Gate</a> · <a href="https://icomply-ai-services.netlify.app/">AI Services</a> · <a href="https://icomply-professional-services.netlify.app/">Professional Services</a></span></div>'
         . '<div class="footer-bottom"><span>© ' . date('Y') . ' ' . ms_h($c['brand']) . '. All rights reserved.</span>'
         . '<span>Place data © GeoNames (CC BY 4.0) · <a href="/privacy/">Privacy</a> · <a href="/sitemap.xml">Sitemap</a></span></div>'
         . '</div></footer>';
