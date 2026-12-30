@@ -24,6 +24,8 @@ return [
     'whatsapp' => '447517806082',
     'email' => 'icomplypropertyservices@gmail.com',
     'hours' => 'Mon–Fri 9am–5:30pm',
+    // Sister site for AI, chatbots, apps and games. Change here if it moves to its own domain.
+    'ai_site_url' => 'https://icomply-ai-services.netlify.app',
     'base' => 'Stockport, Greater Manchester',
     'navy' => '#0B1F3A',
     'orange' => '#FF6B00',

@@ -53,3 +53,12 @@
     }
   });
 })();
+
+// Quote form photos: Netlify refuses uploads over 8MB, so say so before sending
+document.querySelectorAll('form[enctype="multipart/form-data"]').forEach(function (f) {
+  f.addEventListener('submit', function (e) {
+    var size = 0;
+    f.querySelectorAll('input[type=file]').forEach(function (i) { if (i.files[0]) size += i.files[0].size; });
+    if (size > 8 * 1024 * 1024) { e.preventDefault(); alert('Your photos are over 8MB in total. Please remove one or choose smaller photos.'); }
+  });
+});

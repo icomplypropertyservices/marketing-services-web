@@ -143,6 +143,23 @@ $robots = $cfg['preview_only']
     : "User-agent: *\nAllow: /\n\nSitemap: " . ms_url('/sitemap.xml') . "\n";
 file_put_contents($dist . '/robots.txt', $robots);
 
+// llms.txt: a plain summary for AI tools, made from the same data as the pages
+$llms = "# " . $cfg['brand'] . "\n\n> Full-service marketing for UK small businesses and B2B firms: SEO, paid ads, social, content, email, branding, websites, reviews, video and AI. Based in Stockport, working UK-wide. Part of the iComply group.\n\n"
+    . 'Phone and WhatsApp: ' . $cfg['phone_display'] . '. Email: ' . $cfg['email'] . ".\n\n## Services\n";
+foreach ($services as $slug => $s) {
+    $llms .= '- [' . $s['name'] . '](' . ms_url('/services/' . $slug . '/') . '): ' . $s['meta_desc'] . "\n";
+}
+$llms .= "\n## Industries\n";
+foreach (ms_data('industries') as $slug => $i) {
+    $llms .= '- [' . $i['name'] . '](' . ms_url('/industries/' . $slug . '/') . ")\n";
+}
+$llms .= "\n## Company\n";
+foreach (['/about/' => 'About us', '/how-we-work/' => 'How we work and pricing', '/areas/' => 'Areas we cover', '/faq/' => 'Common questions', '/contact/' => 'Contact and free quote'] as $path => $name) {
+    $llms .= '- [' . $name . '](' . ms_url($path) . ")\n";
+}
+$llms .= '- [iComply AI Services](' . $cfg['ai_site_url'] . "/): Sister site for AI chatbots, apps, games and software for construction.\n";
+file_put_contents($dist . '/llms.txt', $llms);
+
 // Keyword coverage map for the locked lists
 $kwStats = [];
 $kwMap = "keyword,list,target,type\n";

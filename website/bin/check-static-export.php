@@ -201,7 +201,7 @@ foreach ($pages as $path => $group) {
         }
     }
 }
-foreach (['robots.txt', 'sitemap.xml', '404.html', 'assets/css/site.css', 'assets/js/site.js'] as $f) {
+foreach (['llms.txt', 'robots.txt', 'sitemap.xml', '404.html', 'assets/css/site.css', 'assets/js/site.js'] as $f) {
     file_exists("$dist/$f") || $errors[] = "missing $f";
 }
 $robotsTxt = (string) @file_get_contents("$dist/robots.txt");

@@ -126,7 +126,7 @@ function ms_quote_form(string $preselect = ''): string
         $checked = $slug === $preselect ? ' checked' : '';
         $opts .= '<label class="check"><input type="checkbox" name="services[]" value="' . ms_h($s['name']) . '"' . $checked . '> ' . ms_h($s['name']) . '</label>';
     }
-    return '<form class="quote-form" name="quote" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company_website">'
+    return '<form class="quote-form" name="quote" method="POST" action="/thank-you/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company_website">'
         . '<input type="hidden" name="form-name" value="quote">'
         . '<p class="hp"><label>Leave blank <input name="company_website" tabindex="-1" autocomplete="off"></label></p>'
         . '<div class="form-grid">'
@@ -139,6 +139,8 @@ function ms_quote_form(string $preselect = ''): string
         . '</div>'
         . '<fieldset><legend>What do you need help with?</legend><div class="check-grid">' . $opts . '</div></fieldset>'
         . '<label>What would a great result look like? <textarea name="message" rows="5" placeholder="e.g. 20 more quote requests a month for boiler installs in Stockport"></textarea></label>'
+        . '<div class="photo-fields"><p><strong>Photos of the job (optional)</strong></p><p class="form-fine">Up to 3 photos, max 8MB total. You can take a photo with your phone camera.</p>'
+        . '<label>Photo 1 <input type="file" name="photo1" accept="image/*"></label><label>Photo 2 <input type="file" name="photo2" accept="image/*"></label><label>Photo 3 <input type="file" name="photo3" accept="image/*"></label></div>'
         . '<button class="btn btn-primary" type="submit">Send my quote request ' . ms_icon('arrow', 'icon icon-sm') . '</button>'
         . '<p class="form-fine">Every enquiry gets a personal reply. Prefer to talk? Call <a href="' . ms_tel() . '">' . ms_h(ms_config()['phone_display']) . '</a> or <a href="' . ms_h(ms_whatsapp()) . '" target="_blank" rel="noopener">message us on WhatsApp</a>.</p>'
         . '</form>';
@@ -179,6 +181,7 @@ function ms_footer_build(): string
         . '<li><a href="/about/">About us</a></li>'
         . '<li><a href="/how-we-work/">How we work &amp; pricing</a></li>'
         . '<li><a href="/industries/">Industries</a></li>' . $ind
+        . '<li><a href="' . ms_h($c['ai_site_url']) . '/">iComply AI Services</a></li>'
         . '<li><a href="/faq/">FAQs</a></li>'
         . '<li><a href="/privacy/">Privacy</a></li>'
         . '</ul></div>'
